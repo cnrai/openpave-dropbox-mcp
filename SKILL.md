@@ -33,6 +33,33 @@ into fact.
 
 ## 1. Installing the Dropbox MCP in PAVE
 
+### Install from a new chat — two lines, not one
+
+The user-facing path is two messages in the same chat:
+
+```
+install "https://github.com/cnrai/openpave-dropbox-mcp"
+add in agents.md
+```
+
+The first line registers the server and unpacks the skill into its own installed
+folder. The second line is **required**: a session discovers a skill only when
+`AGENTS.md` points at it, so without it the install looks complete and stays
+invisible everywhere except the chat that ran it. `[verified 2026-12-11 on v0.4.0
+— skill absent from a new session until the AGENTS.md step ran]`
+
+Verify from a **different** session (not the installer):
+
+```
+skill_docs(skill="dropbox-mcp")
+```
+
+If that returns the doctrine, both lines took effect. If it does not, the
+installed folder is there but nothing points at it — re-run the second line.
+
+### The server itself
+
+
 The remote server is Streamable-HTTP at `https://mcp.dropbox.com/mcp`.
 `[web]` Open beta since March 2026. `[web]`
 
