@@ -12,15 +12,24 @@ live tool schemas.
 
 ## Install
 
-```bash
-pave install cnrai/openpave-dropbox-mcp
+Two lines, in a new chat:
+
+```
+install "https://github.com/cnrai/openpave-dropbox-mcp"
+add in agents.md
 ```
 
-Then read the doctrine from any PAVE session:
+The second line is not optional. The skill is unpacked into its own installed
+folder, and a session only discovers it when `AGENTS.md` points at it — skip it
+and the install succeeds while remaining invisible to every other session.
+
+Verify from a **different** session (not the one that installed it):
 
 ```
 skill_docs(skill="dropbox-mcp")
 ```
+
+Returning the doctrine means both lines took effect.
 
 ### Orchestrated installs
 
